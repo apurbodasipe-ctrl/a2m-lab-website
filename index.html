@@ -129,6 +129,51 @@
     ]
   }
   </script>
+
+
+  <style id="a2m-professional-typography">
+    /* Professional, responsive academic typography */
+    html { font-size: 18px; }
+    body, body * {
+      font-family: "Times New Roman", Times, serif !important;
+    }
+    body { font-size: 18px !important; line-height: 1.6 !important; }
+    p, li, .hero-lead, .lead-copy, .section-summary, .section-aside,
+    .profile-bio, .profile-title, .profile-affiliation,
+    .researcher-affiliation, .researcher-period, .project-body p,
+    .contact-lead, .research-interest-list li {
+      font-size: 18px !important;
+      line-height: 1.65 !important;
+    }
+    .main-nav a { font-size: 17px !important; }
+    h1, .hero h1 { font-size: clamp(2.75rem, 5.2vw, 4.5rem) !important; line-height: 1.08 !important; }
+    h2, .section-heading h2, .section-intro h2 { font-size: clamp(2.15rem, 3.6vw, 3rem) !important; line-height: 1.12 !important; }
+    h3, .profile-content h3, .researcher-details h3, .project-body h3 { font-size: clamp(1.65rem, 2.5vw, 2rem) !important; line-height: 1.2 !important; }
+    h4, .researcher-block h4, .researcher-contact h4 { font-size: 1.25rem !important; line-height: 1.25 !important; }
+    .role-label, .section-kicker, .eyebrow, .hero-overline,
+    .project-index, .fine-note, .project-note, footer, .site-footer {
+      font-size: 0.9rem !important;
+      line-height: 1.45 !important;
+    }
+    .profile-links a, .researcher-links a, .researcher-contact a,
+    .button, .nav-contact { font-size: 1rem !important; }
+    .research-interest-list { padding-left: 1.25rem; }
+    @media (max-width: 768px) {
+      body { font-size: 17px !important; }
+      p, li, .hero-lead, .lead-copy, .section-summary, .section-aside,
+      .profile-bio, .profile-title, .profile-affiliation,
+      .researcher-affiliation, .researcher-period, .project-body p,
+      .contact-lead, .research-interest-list li {
+        font-size: 17px !important;
+        line-height: 1.6 !important;
+      }
+      .main-nav a { font-size: 18px !important; }
+      h1, .hero h1 { font-size: clamp(2.5rem, 11vw, 3.5rem) !important; }
+      h2, .section-heading h2, .section-intro h2 { font-size: clamp(2rem, 8vw, 2.65rem) !important; }
+      h3, .profile-content h3, .researcher-details h3, .project-body h3 { font-size: 1.7rem !important; }
+    }
+  </style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -172,7 +217,7 @@
     <section class="about section-pad" id="about">
       <div class="container about-grid">
         <div class="section-intro"><p class="section-kicker">01 / ABOUT A²M LAB</p><h2>Researching the<br><span class="muted">future of making.</span></h2><p class="section-aside">An engineering research group at DUET, Gazipur, Bangladesh.</p></div>
-        <div class="about-copy"><p class="lead-copy">A²M Lab — the Advanced Additive Manufacturing Laboratory — brings together materials research, manufacturing science and computational approaches to explore new possibilities in 3D printing.</p><p>Our research interests span polymer additive manufacturing, composite materials, sustainable feedstocks, process–property relationships and machine-learning-assisted manufacturing. We aim to connect careful experimentation with engineering analysis and data-informed process development.</p><p class="fine-note">Research areas describe the laboratory’s areas of focus and development; they should not be interpreted as a claim that every topic is an active funded project.</p><a class="inline-link" href="#research">Explore our research areas <span>↗</span></a></div>
+        <div class="about-copy"><p class="lead-copy">A²M Lab - the Advanced Additive Manufacturing Laboratory - brings together materials research, manufacturing science and computational approaches to explore new possibilities in 3D printing.</p><p>Our research interests span polymer additive manufacturing, composite materials, sustainable feedstocks, process-property relationships and machine-learning-assisted manufacturing. We aim to connect careful experimentation with engineering analysis and data-informed process development.</p><p class="fine-note">Research areas describe the laboratory’s areas of focus and development; they should not be interpreted as a claim that every topic is an active funded project.</p><a class="inline-link" href="#research">Explore our research areas <span>↗</span></a></div>
       </div>
     </section>
 
@@ -181,7 +226,7 @@
         <div class="section-heading"><div><p class="section-kicker">02 / RESEARCH AREAS</p><h2>Ideas shaped into<br><span class="muted">material progress.</span></h2></div><p class="section-summary">We investigate materials, manufacturing processes and computational tools that can make additive manufacturing more capable, efficient and sustainable.</p></div>
         <div class="research-grid">
           <article class="research-card"><span class="card-no">01</span><div class="card-symbol">◈</div><h3>Polymer Additive Manufacturing</h3><p>Polymer-based 3D printing, including FDM, with attention to material development, process parameters and the performance of printed components.</p><span class="card-label">MATERIALS & PROCESSES</span></article>
-          <article class="research-card"><span class="card-no">02</span><div class="card-symbol">⌬</div><h3>Advanced Composite Materials</h3><p>Reinforced polymer systems incorporating fibres or functional particles, studied to understand structure–property relationships and engineering performance.</p><span class="card-label">COMPOSITE ENGINEERING</span></article>
+          <article class="research-card"><span class="card-no">02</span><div class="card-symbol">⌬</div><h3>Advanced Composite Materials</h3><p>Reinforced polymer systems incorporating fibres or functional particles, studied to understand structure-property relationships and engineering performance.</p><span class="card-label">COMPOSITE ENGINEERING</span></article>
           <article class="research-card"><span class="card-no">03</span><div class="card-symbol">♧</div><h3>Sustainable 3D Printing</h3><p>Recycled polymers, natural-fibre reinforcements and alternative material feedstocks for more resource-conscious additive manufacturing.</p><span class="card-label">CIRCULAR MATERIALS</span></article>
           <article class="research-card featured-card"><span class="card-no">04</span><div class="card-symbol">⌘</div><h3>Machine Learning & AI-Driven Manufacturing</h3><p>Data-driven prediction, process optimisation and computational support for understanding material behaviour and improving manufacturing decisions.</p><span class="card-label">INTELLIGENT MANUFACTURING</span></article>
           <article class="research-card"><span class="card-no">05</span><div class="card-symbol">▧</div><h3>SLA-Based Additive Manufacturing</h3><p>Vat photopolymerisation and SLA-printed materials, including the influence of resin systems and process settings on accuracy and performance.</p><span class="card-label">PHOTOPOLYMERISATION</span></article>
@@ -238,7 +283,7 @@
             <p class="role-label">RESEARCH ASSISTANT</p>
             <h3>Apurbo Das</h3>
             <p class="researcher-affiliation">Advanced Additive Manufacturing Laboratory (A²M Lab)<br>Dhaka University of Engineering and Technology (DUET), Bangladesh</p>
-            <p class="researcher-period">Research involvement · 2022–Present</p>
+            <p class="researcher-period">Research involvement · 2022-Present</p>
 
             <div class="researcher-block">
               <h4>Research Interests</h4>
@@ -277,8 +322,8 @@
       <div class="container">
         <div class="section-heading"><div><p class="section-kicker">04 / RESEARCH PROJECTS</p><h2>Research with<br><span class="muted">real-world purpose.</span></h2></div><p class="section-summary">Selected research activities associated with the Principal Investigator, based on publicly available DUET profile information.</p></div>
         <div class="project-list">
-          <article class="project-item"><div class="project-index">PROJECT 01 <span>UGC · 2025–2026</span></div><div class="project-body"><h3>Fabrication and Characterization of Recycled rPET/rUPVC Composites through Machine Learning-Optimized FDM for Sustainable 3D Printing</h3><p>Project Director · University Grants Commission of Bangladesh</p></div><div class="project-arrow">↗</div></article>
-          <article class="project-item"><div class="project-index">PROJECT 02 <span>UGC · 2026–ONGOING</span></div><div class="project-body"><h3>Machine Learning–Driven Development and Analysis of Sustainable Natural Fiber–Reinforced Photopolymer Composites via Additive Manufacturing</h3><p>Associate Project Director · University Grants Commission of Bangladesh</p></div><div class="project-arrow">↗</div></article>
+          <article class="project-item"><div class="project-index">PROJECT 01 <span>UGC · 2025-2026</span></div><div class="project-body"><h3>Fabrication and Characterization of Recycled rPET/rUPVC Composites through Machine Learning-Optimized FDM for Sustainable 3D Printing</h3><p>Project Director · University Grants Commission of Bangladesh</p></div><div class="project-arrow">↗</div></article>
+          <article class="project-item"><div class="project-index">PROJECT 02 <span>UGC · 2026-ONGOING</span></div><div class="project-body"><h3>Machine Learning-Driven Development and Analysis of Sustainable Natural Fiber-Reinforced Photopolymer Composites via Additive Manufacturing</h3><p>Associate Project Director · University Grants Commission of Bangladesh</p></div><div class="project-arrow">↗</div></article>
         </div>
         <p class="fine-note project-note">Project titles and roles are reproduced from the publicly available DUET faculty profile. The project listing is associated with the Principal Investigator and does not imply that every activity is conducted exclusively within A²M Lab.</p>
       </div>
