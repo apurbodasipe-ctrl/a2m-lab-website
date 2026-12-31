@@ -20,6 +20,62 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* A²M Lab profile refinements */
+    .rks-monogram {
+      display:flex; align-items:center; justify-content:center;
+      font-family:Manrope, sans-serif; font-weight:800; font-size:1.45rem;
+      letter-spacing:.075em; text-transform:uppercase; white-space:nowrap;
+    }
+    .rks-monogram span { font:inherit; }
+    .team-section { background:#f4f7fb; }
+    .team-heading { margin-bottom:2rem; }
+    .researcher-card {
+      display:grid; grid-template-columns:minmax(220px, .72fr) minmax(0, 1.5fr);
+      gap:clamp(1.5rem, 4vw, 3.5rem); align-items:start;
+      background:#fff; border:1px solid rgba(16,29,50,.10);
+      border-radius:18px; overflow:hidden; padding:clamp(1rem, 3vw, 2rem);
+      box-shadow:0 18px 50px rgba(16,29,50,.07);
+    }
+    .researcher-photo-wrap { width:100%; max-width:360px; margin:0 auto; }
+    .researcher-photo {
+      display:block; width:100%; aspect-ratio:4/5; object-fit:cover;
+      object-position:center 30%; border-radius:12px; background:#e8edf3;
+    }
+    .researcher-details h3 { margin:.25rem 0 .65rem; }
+    .researcher-affiliation { line-height:1.7; color:#536174; }
+    .researcher-period {
+      display:inline-block; margin:.5rem 0 1rem; padding:.4rem .75rem;
+      border-radius:999px; background:#edf4fb; color:#183653;
+      font-size:.88rem; font-weight:700;
+    }
+    .researcher-block { margin-top:1.25rem; }
+    .researcher-block h4,.researcher-contact h4 {
+      margin:0 0 .65rem; color:#152b45; font-size:1rem;
+    }
+    .research-interest-list {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:.55rem 1.5rem; padding-left:1.15rem; margin:.5rem 0 0;
+      color:#46566b; line-height:1.55;
+    }
+    .researcher-links { display:flex; flex-wrap:wrap; gap:.55rem; }
+    .researcher-links a {
+      display:inline-flex; padding:.5rem .75rem; border:1px solid #dbe4ee;
+      border-radius:8px; color:#183653; text-decoration:none; font-weight:600;
+      font-size:.9rem;
+    }
+    .researcher-links a:hover { background:#edf4fb; border-color:#9db4cb; }
+    .researcher-contact { display:flex; flex-wrap:wrap; gap:.45rem 1.25rem; margin-top:1.35rem; }
+    .researcher-contact h4 { flex-basis:100%; }
+    .researcher-contact a { color:#183653; overflow-wrap:anywhere; }
+    @media (max-width:760px) {
+      .researcher-card { grid-template-columns:1fr; }
+      .researcher-photo-wrap { max-width:280px; }
+      .research-interest-list { grid-template-columns:1fr; }
+    }
+  </style>
+
   <title>A²M Lab | Advanced Additive Manufacturing Laboratory, DUET</title>
   <script type="application/ld+json">
   {
@@ -35,7 +91,10 @@
       "address": {"@type": "PostalAddress", "addressLocality": "Gazipur", "addressCountry": "BD"}
     },
     "address": {"@type": "PostalAddress", "addressLocality": "Gazipur", "addressCountry": "BD"},
-    "member": {"@type": "Person", "name": "Rotan Kumar Saha", "jobTitle": "Principal Investigator", "url": "https://profile.duet.ac.bd/u/rotansaha"}
+    "member": [
+      {"@type": "Person", "name": "Rotan Kumar Saha", "jobTitle": "Principal Investigator", "url": "https://profile.duet.ac.bd/u/rotansaha"},
+      {"@type": "Person", "name": "Apurbo Das", "jobTitle": "Research Assistant", "url": "https://scholar.google.com/citations?user=M2aeWIMAAAAJ&hl=en", "sameAs": ["https://orcid.org/0009-0001-8043-4997", "https://www.linkedin.com/in/apurbodas/", "https://www.researchgate.net/profile/Apurbo-Das", "https://github.com/apurbodasipe-ctrl"]}
+    ]
   }
   </script>
 </head>
@@ -49,7 +108,7 @@
       </a>
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#research">Research</a><a href="#people">People</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#facilities">Facilities</a>
+        <a href="#about">About</a><a href="#research">Research</a><a href="#people">PI</a><a href="#research-team">Research Team</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#facilities">Facilities</a>
         <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -104,8 +163,66 @@
       <div class="container people-grid">
         <div class="section-intro"><p class="section-kicker">03 / PRINCIPAL INVESTIGATOR</p><h2>Research led<br>by <span class="muted">curiosity.</span></h2><p class="section-aside">Academic leadership and research direction.</p></div>
         <article class="profile-card">
-          <div class="profile-monogram" aria-hidden="true">RK<span>S</span></div>
+          <div class="profile-monogram rks-monogram" aria-label="RKS">RKS</div>
           <div class="profile-content"><p class="role-label">PRINCIPAL INVESTIGATOR</p><h3>Rotan Kumar Saha</h3><p class="profile-title">Assistant Professor · Department of Industrial & Production Engineering</p><p class="profile-affiliation">Dhaka University of Engineering and Technology (DUET), Gazipur, Bangladesh</p><p class="profile-bio">His research interests include additive and advanced manufacturing, polymer composites, nanomaterials and nanocomposites, sustainable 3D printing, machine learning, AI-assisted materials processing and manufacturing process optimisation.</p><div class="profile-links"><a href="https://profile.duet.ac.bd/u/rotansaha" target="_blank" rel="noopener noreferrer">Official DUET profile ↗</a><a href="https://scholar.google.com/citations?user=mPWE0dgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="team-section section-pad" id="research-team">
+      <div class="container">
+        <div class="section-intro team-heading">
+          <p class="section-kicker">04 / RESEARCH TEAM</p>
+          <h2>People behind<br><span class="muted">the research.</span></h2>
+          <p class="section-aside">Meet the researchers contributing to the laboratory’s research activities.</p>
+        </div>
+
+        <article class="researcher-card">
+          <div class="researcher-photo-wrap">
+            <img
+              class="researcher-photo"
+              src="assets/apurbo-das.jpg"
+              alt="Apurbo Das, Research Assistant at A²M Lab"
+              width="720"
+              height="900"
+              loading="lazy"
+              decoding="async">
+          </div>
+          <div class="researcher-details">
+            <p class="role-label">RESEARCH ASSISTANT</p>
+            <h3>Apurbo Das</h3>
+            <p class="researcher-affiliation">Advanced Additive Manufacturing Laboratory (A²M Lab)<br>Dhaka University of Engineering and Technology (DUET), Bangladesh</p>
+            <p class="researcher-period">Research involvement · 2022–Present</p>
+
+            <div class="researcher-block">
+              <h4>Research Interests</h4>
+              <ul class="research-interest-list">
+                <li>Additive Manufacturing and 3D Printing</li>
+                <li>Sustainable and Advanced Manufacturing</li>
+                <li>Polymer Composites and Natural Fiber-Reinforced Materials</li>
+                <li>Machine Learning and Explainable Artificial Intelligence (XAI)</li>
+                <li>Physics-Informed Modeling and Materials Property Prediction</li>
+                <li>Multi-Objective Process Optimization and Manufacturing Quality Improvement</li>
+              </ul>
+            </div>
+
+            <div class="researcher-block">
+              <h4>Academic &amp; Professional Profiles</h4>
+              <div class="researcher-links">
+                <a href="https://scholar.google.com/citations?user=M2aeWIMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+                <a href="https://orcid.org/0009-0001-8043-4997" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+                <a href="https://www.researchgate.net/profile/Apurbo-Das" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+                <a href="https://www.linkedin.com/in/apurbodas/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://github.com/apurbodasipe-ctrl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+
+            <div class="researcher-contact">
+              <h4>Contact</h4>
+              <a href="mailto:apurbodasipe@gmail.com">apurbodasipe@gmail.com</a>
+              <a href="tel:+8801571501614">+880 1571-501614</a>
+            </div>
+          </div>
         </article>
       </div>
     </section>
