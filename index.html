@@ -16,9 +16,6 @@
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://a2mlab.vercel.app/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style id="a2m-times-new-roman">
     /* A²M Lab global typography: Times New Roman throughout the website */
@@ -29,13 +26,6 @@
   </style>
 
   <style>
-    /* A²M Lab profile refinements */
-    .rks-monogram {
-      display:flex; align-items:center; justify-content:center;
-      font-family:Manrope, sans-serif; font-weight:800; font-size:1.45rem;
-      letter-spacing:.075em; text-transform:uppercase; white-space:nowrap;
-    }
-    .rks-monogram span { font:inherit; }
     .team-section { background:#f4f7fb; }
     .team-heading { margin-bottom:2rem; }
     .researcher-card {
@@ -44,11 +34,6 @@
       background:#fff; border:1px solid rgba(16,29,50,.10);
       border-radius:18px; overflow:hidden; padding:clamp(1rem, 3vw, 2rem);
       box-shadow:0 18px 50px rgba(16,29,50,.07);
-    }
-    .researcher-photo-wrap { width:100%; max-width:360px; margin:0 auto; }
-    .researcher-photo {
-      display:block; width:100%; aspect-ratio:4/5; object-fit:cover;
-      object-position:center 30%; border-radius:12px; background:#e8edf3;
     }
     .researcher-details h3 { margin:.25rem 0 .65rem; }
     .researcher-affiliation { line-height:1.7; color:#536174; }
@@ -76,35 +61,59 @@
     .researcher-contact { display:flex; flex-wrap:wrap; gap:.45rem 1.25rem; margin-top:1.35rem; }
     .researcher-contact h4 { flex-basis:100%; }
     .researcher-contact a { color:#183653; overflow-wrap:anywhere; }
-    /* Portrait presentation: preserve the complete original photographs */
-    .pi-photo-wrap {
-      width:100%; max-width:280px; min-width:0; margin:0 auto;
-      display:flex; align-items:center; justify-content:center;
-      background:#f2f5f8; border-radius:14px; overflow:hidden;
+    /* Keep the original root size and heading scale. */
+    body main :is(.hero-lead,.about-copy p:not(.lead-copy),.section-summary,.section-aside,.research-card p,.member-bio,.facilities-copy p,.news-panel p,.contact-lead) {
+      text-align:justify; text-align-last:start; hyphens:auto; overflow-wrap:break-word;
+      line-height:1.65;
     }
-    .pi-photo {
-      display:block; width:100%; height:auto; max-height:390px;
-      aspect-ratio:4/5; object-fit:contain; object-position:center;
-      border-radius:14px; background:#f2f5f8;
+    body main :is(.hero-lead,.about-copy p:not(.lead-copy),.member-bio,.facilities-copy p,.news-panel p,.contact-lead,.researcher-affiliation,.research-interest-list li){font-size:1rem}
+    body main :is(.section-summary,.section-aside,.research-card p,.project-body p,.researcher-period){font-size:.9375rem}
+    body main :is(.section-kicker,.role-label,.hero-overline,.card-label){font-size:.75rem;line-height:1.45}
+    body main .research-card h3{font-size:1.1875rem}
+    body main :is(.research-card,.publication-item,.project-item,.news-panel){height:auto;max-height:none}
+    body main .research-card p{margin-block:.9rem}
+    body .site-header .main-nav a{font-size:.875rem;letter-spacing:normal}
+    @media(min-width:961px) and (max-width:1180px){
+      body .site-header .main-nav{gap:12px;flex-wrap:wrap}
+      body .site-header .brand-copy small{display:none}
     }
-    .profile-card {
-      display:grid; grid-template-columns:minmax(190px, .72fr) minmax(0, 1.6fr);
-      gap:clamp(1.25rem, 3vw, 2.5rem); align-items:center;
+    #people,#research-team{background:#f4f7fb;color:#152b45}
+    #people .researcher-card,#research-team .researcher-card{
+      grid-template-columns:minmax(0,var(--portrait,230px)) minmax(0,1fr);
+      align-items:start;gap:clamp(22px,4vw,54px);box-sizing:border-box;
     }
-    .researcher-photo-wrap {
-      width:100%; max-width:300px; margin:0 auto;
-      background:#f2f5f8; border-radius:14px; overflow:hidden;
-    }
-    .researcher-photo {
-      display:block; width:100%; height:auto; aspect-ratio:4/5;
-      max-height:390px; object-fit:contain; object-position:center;
-      border-radius:14px; background:#f2f5f8;
-    }
-    @media (max-width:760px) {
-      .researcher-card, .profile-card { grid-template-columns:1fr; }
-      .researcher-photo-wrap, .pi-photo-wrap { max-width:260px; }
-      .researcher-photo, .pi-photo { max-height:340px; }
-      .research-interest-list { grid-template-columns:1fr; }
+    #people .researcher-card{--portrait:260px}
+    .researcher-photo-wrap{margin:0 auto;width:100%;max-width:var(--portrait,230px)}
+    .researcher-card .researcher-photo{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px}
+    .researcher-card .researcher-details{min-width:0;overflow-wrap:anywhere}
+    #people .researcher-details h3{font-size:1.75rem}
+    #research-team .researcher-details h3{font-size:1.5rem}
+    .researcher-card .role-label{color:#076259;letter-spacing:.12em}
+    .researcher-card .member-bio{margin:1rem 0;color:#354960}
+    .researcher-card .researcher-contact a{font-size:1rem;text-decoration:underline;text-underline-offset:3px}
+    .researcher-card .researcher-links a{font-size:.95rem;align-items:center;min-height:28px}
+    .researcher-card .research-interest-list{padding-left:1.2rem;list-style:disc}
+    #projects .project-item{grid-template-columns:minmax(125px,22%) minmax(0,1fr)}
+    #projects .project-index,#projects .project-index span{font-size:.825rem}
+    #projects .project-body h3{font-size:1.18rem;line-height:1.35}
+    #publications .publication-item h3{font-size:1.05rem;line-height:1.35}
+    #publications .publication-item p,#publications .pub-year{font-size:.9rem;line-height:1.55}
+    #publications .publication-item>div,.contact-row strong{min-width:0;overflow-wrap:anywhere}
+    #publications .publication-item h3 a{color:inherit;font:inherit;text-decoration:none}
+    #publications .publication-item h3 a:hover{text-decoration:underline}
+    .paper-link,#facilities .inline-link{display:inline-block;margin-top:8px;color:#086358;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+    #contact .contact-row strong,#contact .contact-row a{font-size:1rem;overflow-wrap:anywhere}
+    #contact .contact-row span{font-size:.75rem}
+    #contact .contact-row a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+    main a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+    @media(max-width:760px){
+      #people .researcher-card,#research-team .researcher-card,#projects .project-item{grid-template-columns:minmax(0,1fr)}
+      #people .researcher-photo-wrap{max-width:200px}
+      #research-team .researcher-photo-wrap{max-width:180px}
+      .research-interest-list{grid-template-columns:minmax(0,1fr)}
+      #contact .contact-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+      #publications .publication-actions{flex-wrap:wrap}
+      body .site-header .main-nav a{font-size:1rem}
     }
   </style>
 
@@ -172,7 +181,7 @@
     <section class="about section-pad" id="about">
       <div class="container about-grid">
         <div class="section-intro"><p class="section-kicker">01 / ABOUT A²M LAB</p><h2>Researching the<br><span class="muted">future of making.</span></h2><p class="section-aside">An engineering research group at DUET, Gazipur, Bangladesh.</p></div>
-        <div class="about-copy"><p class="lead-copy">A²M Lab - the Advanced Additive Manufacturing Laboratory - brings together materials research, manufacturing science and computational approaches to explore new possibilities in 3D printing.</p><p>Our research interests span polymer additive manufacturing, composite materials, sustainable feedstocks, process-property relationships and machine-learning-assisted manufacturing. We aim to connect careful experimentation with engineering analysis and data-informed process development.</p><p class="fine-note">Research areas describe the laboratory’s areas of focus and development; they should not be interpreted as a claim that every topic is an active funded project.</p><a class="inline-link" href="#research">Explore our research areas <span>↗</span></a></div>
+        <div class="about-copy"><p class="lead-copy">A²M Lab - the Advanced Additive Manufacturing Laboratory - brings together materials research, manufacturing science and computational approaches to explore new possibilities in 3D printing.</p><p>Our research interests span polymer additive manufacturing, composite materials, sustainable feedstocks, process-property relationships and machine-learning-assisted manufacturing. We aim to connect careful experimentation with engineering analysis and data-informed process development.</p><a class="inline-link" href="#research">Explore our research areas <span>↗</span></a></div>
       </div>
     </section>
 
@@ -192,21 +201,25 @@
     </section>
 
     <section class="people section-pad" id="people">
-      <div class="container people-grid">
-        <div class="section-intro"><p class="section-kicker">03 / PRINCIPAL INVESTIGATOR</p><h2>Research led<br>by <span class="muted">curiosity.</span></h2><p class="section-aside">Academic leadership and research direction.</p></div>
-        <article class="profile-card">
-          <div class="pi-photo-wrap">
-            <img class="pi-photo" src="rotan-kumar-saha.jpg"
+      <div class="container">
+        <div class="section-intro team-heading"><p class="section-kicker">03 / PRINCIPAL INVESTIGATOR</p><h2>Research led<br>by <span class="muted">curiosity.</span></h2><p class="section-aside">Academic leadership and research direction.</p></div>
+        <article class="researcher-card">
+          <div class="researcher-photo-wrap">
+            <img class="researcher-photo" src="rotan-kumar-saha.jpg"
                  alt="Rotan Kumar Saha, Principal Investigator of A²M Lab"
                  width="929" height="1280" loading="lazy" decoding="async">
           </div>
-          <div class="profile-content"><p class="role-label">PRINCIPAL INVESTIGATOR</p><h3>Rotan Kumar Saha</h3><p class="profile-title">Assistant Professor · Department of Industrial & Production Engineering</p><p class="profile-affiliation">Dhaka University of Engineering and Technology (DUET), Gazipur, Bangladesh</p><p class="profile-bio">His research interests include additive and advanced manufacturing, polymer composites, nanomaterials and nanocomposites, sustainable 3D printing, machine learning, AI-assisted materials processing and manufacturing process optimisation.</p><div class="profile-links">
+          <div class="researcher-details"><p class="role-label">PRINCIPAL INVESTIGATOR</p><h3>Rotan Kumar Saha</h3><p class="researcher-affiliation">Assistant Professor, Department of Industrial and Production Engineering<br>Dhaka University of Engineering &amp; Technology (DUET), Gazipur, Bangladesh</p>
+            <p class="member-bio">Rotan Kumar Saha studies how material composition and printing conditions affect the performance of 3D-printed parts. His work includes fibre-reinforced polymers, recycled materials and machine learning for process optimisation.</p>
+            <div class="researcher-block"><h4>Research Interests</h4><ul class="research-interest-list">
+            <li>Additive and advanced manufacturing</li><li>Polymer composites</li><li>Nanomaterials and nanocomposites</li><li>Sustainable 3D printing</li><li>Machine learning for materials processing</li><li>Manufacturing process optimisation</li></ul></div>
+            <div class="researcher-block"><h4>Academic &amp; Professional Profiles</h4><div class="researcher-links">
               <a href="https://profile.duet.ac.bd/u/rotansaha" target="_blank" rel="noopener noreferrer">Official DUET profile ↗</a>
               <a href="https://scholar.google.com/citations?user=mPWE0dgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
               <a href="https://www.linkedin.com/in/rotan-kumar-saha/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a href="https://orcid.org/0009-0006-9828-9544" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
             </div>
-            <div class="researcher-contact pi-contact">
+            </div><div class="researcher-contact pi-contact">
               <h4>Contact</h4>
               <a href="mailto:rotansaha@duet.ac.bd">rotansaha@duet.ac.bd</a>
               <a href="tel:+8801752133836">+880 1752 133836</a>
@@ -229,8 +242,8 @@
               class="researcher-photo"
               src="apurbo-das.jpg"
               alt="Apurbo Das, Research Assistant at A²M Lab"
-              width="720"
-              height="900"
+              width="896"
+              height="1064"
               loading="lazy"
               decoding="async">
           </div>
@@ -238,7 +251,7 @@
             <p class="role-label">RESEARCH ASSISTANT</p>
             <h3>Apurbo Das</h3>
             <p class="researcher-affiliation">Advanced Additive Manufacturing Laboratory (A²M Lab)<br>Dhaka University of Engineering and Technology (DUET), Bangladesh</p>
-            <p class="researcher-period">Research involvement · 2022-Present</p>
+            <p class="researcher-period">2022-Present</p><p class="member-bio">Apurbo Das has been a research assistant at A²M Lab since 2022. He is interested in using explainable machine learning and physics-informed models to predict the properties of polymer composites and optimise 3D printing conditions.</p>
 
             <div class="researcher-block">
               <h4>Research Interests</h4>
@@ -275,36 +288,39 @@
 
     <section class="projects section-pad" id="projects">
       <div class="container">
-        <div class="section-heading"><div><p class="section-kicker">04 / RESEARCH PROJECTS</p><h2>Research with<br><span class="muted">real-world purpose.</span></h2></div><p class="section-summary">Selected research activities associated with the Principal Investigator, based on publicly available DUET profile information.</p></div>
+        <div class="section-heading"><div><p class="section-kicker">05 / RESEARCH PROJECTS</p><h2>Research with<br><span class="muted">real-world purpose.</span></h2></div><p class="section-summary">Rotan Kumar Saha’s roles in projects funded by the University Grants Commission of Bangladesh are listed on his <a style="color:inherit;text-decoration:underline" href="https://profile.duet.ac.bd/u/rotansaha">DUET faculty profile</a>.</p></div>
         <div class="project-list">
-          <article class="project-item"><div class="project-index">PROJECT 01 <span>UGC · 2025-2026</span></div><div class="project-body"><h3>Fabrication and Characterization of Recycled rPET/rUPVC Composites through Machine Learning-Optimized FDM for Sustainable 3D Printing</h3><p>Project Director · University Grants Commission of Bangladesh</p></div><div class="project-arrow">↗</div></article>
-          <article class="project-item"><div class="project-index">PROJECT 02 <span>UGC · 2026-ONGOING</span></div><div class="project-body"><h3>Machine Learning-Driven Development and Analysis of Sustainable Natural Fiber-Reinforced Photopolymer Composites via Additive Manufacturing</h3><p>Associate Project Director · University Grants Commission of Bangladesh</p></div><div class="project-arrow">↗</div></article>
+          <article class="project-item"><div class="project-index">PROJECT 01 <span>UGC · 2025-2026</span></div><div class="project-body"><h3>Fabrication and Characterization of Recycled rPET/rUPVC Composites through Machine Learning-Optimized FDM for Sustainable 3D Printing</h3><p>Project Director · University Grants Commission of Bangladesh</p></div></article>
+          <article class="project-item"><div class="project-index">PROJECT 02 <span>UGC · 2026-present</span></div><div class="project-body"><h3>Machine Learning-Driven Development and Analysis of Sustainable Natural Fiber-Reinforced Photopolymer Composites via Additive Manufacturing</h3><p>Associate Project Director · University Grants Commission of Bangladesh</p></div></article>
         </div>
-        <p class="fine-note project-note">Project titles and roles are reproduced from the publicly available DUET faculty profile. The project listing is associated with the Principal Investigator and does not imply that every activity is conducted exclusively within A²M Lab.</p>
+        
       </div>
     </section>
 
     <section class="publications section-pad" id="publications">
-      <div class="container publication-layout"><div class="section-intro"><p class="section-kicker">05 / SELECTED PUBLICATIONS</p><h2>Research shared.<br><span class="muted">Knowledge extended.</span></h2><p class="section-aside">Selected publications by the Principal Investigator in additive manufacturing and related materials research.</p></div>
+      <div class="container publication-layout"><div class="section-intro"><p class="section-kicker">06 / SELECTED PUBLICATIONS</p><h2>Research shared.<br><span class="muted">Knowledge extended.</span></h2><p class="section-aside">Selected publications by the Principal Investigator in additive manufacturing and related materials research.</p></div>
         <div class="publication-list">
-          <article class="publication-item"><span class="pub-year">2026</span><div><h3>Development and Characterization of 3D Printed Kevlar-Reinforced Photopolymer Composites for Soft Robotics</h3><p>International Journal of Lightweight Materials and Manufacture</p></div></article>
-          <article class="publication-item"><span class="pub-year">2026</span><div><h3>Investigation of Mechanical Performance of Carbon Fiber Powder-Reinforced Composites through SLA-Based Additive Manufacturing</h3><p>Journal of Engineering and Applied Science</p></div></article>
-          <article class="publication-item"><span class="pub-year">2026</span><div><h3>Fabrication and Mechanical-Physical Characterization of 3D Printed PLA-Based Eco-Friendly Composites Reinforced with Jute/Banana Fiber</h3><p>Next Materials</p></div></article>
-          <article class="publication-item"><span class="pub-year">2026</span><div><h3>Advancements in Sustainable Bioprinting: Materials, Challenges and Opportunities in Transition from 3D to 4D Printing</h3><p>Biomedical Engineering Advances</p></div></article>
-          <article class="publication-item"><span class="pub-year">2025</span><div><h3>Mechanical and Physical Characterization of SLA 3D-Printed Water-Washable Composites for High-Precision Jewelry Applications</h3><p>Results in Materials</p></div></article>
-          <article class="publication-item"><span class="pub-year">2025</span><div><h3>Investigating the Impact of Layer Thickness and Print Orientation on Strength and Structural Integrity of SLA 3D Printed Composites</h3><p>International Journal of Lightweight Materials and Manufacture</p></div></article>
-          <div class="publication-actions"><a class="button button-dark" href="https://scholar.google.com/citations?user=mPWE0dgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">View Google Scholar profile ↗</a><a class="inline-link" href="https://www.duet.ac.bd/department/ipe/publication" target="_blank" rel="noopener noreferrer">DUET publications listing ↗</a></div>
+          <article class="publication-item" id="paper-1"><span class="pub-year">2026</span><div><h3><a href="https://www.duet.ac.bd/department/ipe/publication#:~:text=Development%20and%20Characterization%20of%203D%20Printed%20Kevlar">Development and Characterization of 3D Printed Kevlar-Reinforced Photopolymer Composites for Soft Robotics</a></h3><p>Rotan Kumar Saha, Md Arefin Kowser, Mohammad Asaduzzaman Chowdhury</p><p><em>International Journal of Lightweight Materials and Manufacture</em></p><a class="paper-link" href="https://www.duet.ac.bd/department/ipe/publication#:~:text=Development%20and%20Characterization%20of%203D%20Printed%20Kevlar">View publication record at DUET ↗</a></div></article>
+<article class="publication-item" id="paper-3"><span class="pub-year">2026</span><div><h3><a href="https://doi.org/10.1016/j.nxmate.2026.102529">Fabrication and Mechanical-Physical Characterization of 3D Printed PLA-Based Eco-Friendly Composites Reinforced with Jute/Banana Fiber</a></h3><p>Rotan Kumar Saha, Mujahhidul Islam, Saidul Haque, Bilash Paul, Mahmudul Hassan</p><p><em>Next Materials</em>, 12, 102529</p><a class="paper-link" href="https://doi.org/10.1016/j.nxmate.2026.102529">DOI 10.1016/j.nxmate.2026.102529 ↗</a></div></article>
+<article class="publication-item" id="paper-2"><span class="pub-year">2026</span><div><h3><a href="https://doi.org/10.63414/jeas.v.10.n2.2026.122">Investigation of Mechanical Performance of Carbon Fiber Powder-Reinforced Composites through SLA-Based Additive Manufacturing</a></h3><p>Rubel Miah, Sovon Das, Rotan Kumar Saha, Md. Kamal Hossen, Md. Polash Mia</p><p><em>Journal of Engineering and Applied Science</em>, 10(2), 53-62</p><a class="paper-link" href="https://doi.org/10.63414/jeas.v.10.n2.2026.122">DOI 10.63414/jeas.v.10.n2.2026.122 ↗</a></div></article>
+<article class="publication-item" id="paper-4"><span class="pub-year">2026</span><div><h3><a href="https://doi.org/10.1016/j.bea.2026.100216">Advancements in Sustainable Bioprinting: Materials, Challenges and Opportunities in Transition from 3D to 4D Printing</a></h3><p>Rotan Kumar Saha, Mahedi Hassan, Md. Ripon Ali, Md. Mominul Islam, Apurbo Das</p><p><em>Biomedical Engineering Advances</em>, 11, 100216</p><a class="paper-link" href="https://doi.org/10.1016/j.bea.2026.100216">DOI 10.1016/j.bea.2026.100216 ↗</a></div></article>
+<article class="publication-item" id="paper-6"><span class="pub-year">2026</span><div><h3><a href="https://doi.org/10.1016/j.ijlmm.2025.09.002">Investigating the Impact of Layer Thickness and Print Orientation on Strength and Structural Integrity of SLA 3D Printed Composites</a></h3><p>Rotan Kumar Saha, Md Mustafizur Rahman, Md Tutul Islam, Md Mukshitul Mumin, Narayan Chandra Ray</p><p><em>International Journal of Lightweight Materials and Manufacture</em>, 9(2), 165-181</p><a class="paper-link" href="https://doi.org/10.1016/j.ijlmm.2025.09.002">DOI 10.1016/j.ijlmm.2025.09.002 ↗</a></div></article>
+<article class="publication-item" id="paper-5"><span class="pub-year">2025</span><div><h3><a href="https://doi.org/10.1016/j.rinma.2025.100845">Mechanical and Physical Characterization of SLA 3D-Printed Water-Washable Composites for High-Precision Jewelry Applications</a></h3><p>Rotan Kumar Saha, Narayan Chandra Ray, Md Manikuzzaman, Md Abu Rasel Rayhan, Md Easin Mollah, Md Mustafizur Rahman</p><p><em>Results in Materials</em>, 28, 100845</p><a class="paper-link" href="https://doi.org/10.1016/j.rinma.2025.100845">DOI 10.1016/j.rinma.2025.100845 ↗</a></div></article>
+<div class="publication-actions"><a class="button button-dark" href="https://scholar.google.com/citations?user=mPWE0dgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">View Google Scholar profile ↗</a><a class="inline-link" href="https://www.duet.ac.bd/department/ipe/publication" target="_blank" rel="noopener noreferrer">DUET publications listing ↗</a></div>
         </div>
       </div>
     </section>
 
     <section class="facilities section-pad" id="facilities">
-      <div class="container facilities-grid"><div class="section-intro"><p class="section-kicker">06 / FACILITIES & CAPABILITIES</p><h2>Enabling the<br><span class="muted">research process.</span></h2></div><div class="facilities-copy"><p class="lead-copy">The laboratory’s facilities profile will document the equipment, software, instruments and technical capabilities available to support research.</p><div class="facility-row"><span>ADDITIVE MANUFACTURING SYSTEMS</span><b>DETAILS TO BE CONFIRMED</b></div><div class="facility-row"><span>MATERIAL TESTING & CHARACTERISATION</span><b>DETAILS TO BE CONFIRMED</b></div><div class="facility-row"><span>MODELLING & COMPUTATIONAL TOOLS</span><b>DETAILS TO BE CONFIRMED</b></div><div class="facility-row"><span>LABORATORY ACCESS & SAFETY</span><b>DETAILS TO BE CONFIRMED</b></div><p class="fine-note">Specific equipment names, models and capabilities will be published after confirmation by the laboratory.</p></div></div>
+      <div class="container facilities-grid"><div class="section-intro"><p class="section-kicker">07 / FACILITIES & CAPABILITIES</p><h2>Enabling the<br><span class="muted">research process.</span></h2></div><div class="facilities-copy"><p>For enquiries about 3D printing, materials testing or computational modelling, contact the principal investigator before planning a visit. Please describe your research question, material, sample dimensions and preferred dates.</p>
+<p>Ask which equipment is available for your project and whether you need training, supervision or safety clearance before using it.</p>
+<a class="inline-link" href="mailto:rotansaha@duet.ac.bd?subject=Laboratory%20access%20enquiry">Ask about laboratory access ↗</a></div></div>
     </section>
 
-    <section class="news section-pad" id="news"><div class="container news-grid"><div class="section-intro"><p class="section-kicker">07 / NEWS & OPPORTUNITIES</p><h2>Updates from<br><span class="muted">the lab.</span></h2></div><div class="news-panel"><span class="news-mark">A²M / UPDATES</span><h3>Research news and opportunities</h3><p>Announcements, research milestones, seminars and student opportunities will be published here as verified updates become available.</p><a class="inline-link" href="#contact">Contact the laboratory <span>↗</span></a></div></div></section>
+    <section class="news section-pad" id="news"><div class="container news-grid"><div class="section-intro"><p class="section-kicker">08 / NEWS & OPPORTUNITIES</p><h2>Updates from<br><span class="muted">the lab.</span></h2></div><div class="news-panel"><span class="news-mark">24 DECEMBER 2026 · PUBLICATION</span><h3>3D-printed composites for soft robotics</h3><p>DUET’s Department of Industrial and Production Engineering listed a study by Rotan Kumar Saha, Md Arefin Kowser and Mohammad Asaduzzaman Chowdhury on 3D-printed photopolymers reinforced with Kevlar.</p><a class="inline-link" href="#paper-1">View publication ↗</a>
+<p>Interested in student research? Send the principal investigator a brief description of your background and proposed topic.</p><a class="inline-link" href="mailto:rotansaha@duet.ac.bd?subject=Student%20research%20enquiry">Enquire about research opportunities ↗</a></div></div></section>
 
-    <section class="contact section-pad" id="contact"><div class="container contact-grid"><div><p class="section-kicker">08 / CONTACT & COLLABORATION</p><h2>Let’s make<br><em>progress together.</em></h2><p class="contact-lead">For academic enquiries, research collaboration and information about A²M Lab, please use the official university channels below.</p></div><div class="contact-details"><div class="contact-row"><span>LABORATORY</span><strong>Advanced Additive Manufacturing Laboratory (A²M Lab)</strong></div><div class="contact-row"><span>UNIVERSITY</span><strong>Dhaka University of Engineering and Technology (DUET)</strong></div><div class="contact-row"><span>LOCATION</span><strong>Gazipur 1707, Bangladesh</strong></div><div class="contact-row"><span>PRINCIPAL INVESTIGATOR</span><strong>Rotan Kumar Saha · Assistant Professor, IPE</strong></div><div class="contact-row"><span>OFFICIAL PROFILE</span><strong><a href="https://profile.duet.ac.bd/u/rotansaha" target="_blank" rel="noopener noreferrer">profile.duet.ac.bd/u/rotansaha ↗</a></strong></div></div></div></section>
+    <section class="contact section-pad" id="contact"><div class="container contact-grid"><div><p class="section-kicker">09 / CONTACT & COLLABORATION</p><h2>Let’s make<br><em>progress together.</em></h2><p class="contact-lead">For research enquiries or collaboration proposals, contact Rotan Kumar Saha in the Department of Industrial and Production Engineering at DUET.</p></div><div class="contact-details"><div class="contact-row"><span>LABORATORY</span><strong>Advanced Additive Manufacturing Laboratory (A²M Lab)</strong></div><div class="contact-row"><span>UNIVERSITY</span><strong>Dhaka University of Engineering and Technology (DUET)</strong></div><div class="contact-row"><span>LOCATION</span><strong>Gazipur 1707, Bangladesh</strong></div><div class="contact-row"><span>PRINCIPAL INVESTIGATOR</span><strong>Rotan Kumar Saha · Assistant Professor, IPE</strong></div><div class="contact-row"><span>PI EMAIL</span><strong><a href="mailto:rotansaha@duet.ac.bd">rotansaha@duet.ac.bd</a></strong></div><div class="contact-row"><span>PI PHONE</span><strong><a href="tel:+8801752133836">+880 1752 133836</a></strong></div><div class="contact-row"><span>OFFICIAL PROFILE</span><strong><a href="https://profile.duet.ac.bd/u/rotansaha" target="_blank" rel="noopener noreferrer">profile.duet.ac.bd/u/rotansaha ↗</a></strong></div></div></div></section>
   </main>
 
   <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark">A<sup>2</sup>M</span><span class="brand-copy"><strong>A²M LAB</strong><small>ADVANCED ADDITIVE MANUFACTURING</small></span></a><p>Materials · Manufacturing · Intelligence</p><a class="back-top" href="#top">BACK TO TOP ↑</a></div><div class="container footer-bottom"><span>© <span id="year"></span> A²M Lab · DUET, Bangladesh</span><span>Research-led. Engineering-focused.</span></div></footer>
