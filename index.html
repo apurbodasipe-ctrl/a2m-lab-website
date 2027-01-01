@@ -82,6 +82,7 @@
       grid-template-columns:minmax(0,var(--portrait,230px)) minmax(0,1fr);
       align-items:start;gap:clamp(22px,4vw,54px);box-sizing:border-box;
     }
+    #research-team .researcher-card + .researcher-card{margin-top:clamp(24px,3vw,40px);scroll-margin-top:100px}
     #people .researcher-card{--portrait:260px}
     .researcher-photo-wrap{margin:0 auto;width:100%;max-width:var(--portrait,230px)}
     .researcher-card .researcher-photo{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px}
@@ -119,24 +120,69 @@
 
   <title>A²M Lab | Advanced Additive Manufacturing Laboratory, DUET</title>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ResearchOrganization",
-    "name": "Advanced Additive Manufacturing Laboratory (A²M Lab)",
-    "alternateName": "A2M Lab",
-    "url": "https://a2mlab.vercel.app/",
-    "parentOrganization": {
-      "@type": "CollegeOrUniversity",
-      "name": "Dhaka University of Engineering and Technology (DUET)",
-      "url": "https://www.duet.ac.bd/",
-      "address": {"@type": "PostalAddress", "addressLocality": "Gazipur", "addressCountry": "BD"}
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "Advanced Additive Manufacturing Laboratory (A²M Lab)",
+  "alternateName": "A2M Lab",
+  "url": "https://a2mlab.vercel.app/",
+  "parentOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": "Dhaka University of Engineering and Technology (DUET)",
+    "url": "https://www.duet.ac.bd/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gazipur",
+      "addressCountry": "BD"
+    }
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Gazipur",
+    "addressCountry": "BD"
+  },
+  "member": [
+    {
+      "@type": "Person",
+      "name": "Rotan Kumar Saha",
+      "jobTitle": "Principal Investigator",
+      "email": "rotansaha@duet.ac.bd",
+      "telephone": "+8801752133836",
+      "image": "https://a2mlab.vercel.app/rotan-kumar-saha.jpg",
+      "url": "https://profile.duet.ac.bd/u/rotansaha",
+      "sameAs": [
+        "https://www.linkedin.com/in/rotan-kumar-saha/",
+        "https://orcid.org/0009-0006-9828-9544",
+        "https://scholar.google.com/citations?user=mPWE0dgAAAAJ&hl=en"
+      ]
     },
-    "address": {"@type": "PostalAddress", "addressLocality": "Gazipur", "addressCountry": "BD"},
-    "member": [
-      {"@type": "Person", "name": "Rotan Kumar Saha", "jobTitle": "Principal Investigator", "email": "rotansaha@duet.ac.bd", "telephone": "+8801752133836", "image": "https://a2mlab.vercel.app/rotan-kumar-saha.jpg", "url": "https://profile.duet.ac.bd/u/rotansaha", "sameAs": ["https://www.linkedin.com/in/rotan-kumar-saha/", "https://orcid.org/0009-0006-9828-9544", "https://scholar.google.com/citations?user=mPWE0dgAAAAJ&hl=en"]},
-      {"@type": "Person", "name": "Apurbo Das", "jobTitle": "Research Assistant", "image": "https://a2mlab.vercel.app/apurbo-das.jpg", "url": "https://scholar.google.com/citations?user=M2aeWIMAAAAJ&hl=en", "sameAs": ["https://orcid.org/0009-0001-8043-4997", "https://www.linkedin.com/in/apurbodas/", "https://www.researchgate.net/profile/Apurbo-Das", "https://github.com/apurbodasipe-ctrl"]}
-    ]
-  }
+    {
+      "@type": "Person",
+      "name": "Apurbo Das",
+      "jobTitle": "Research Assistant",
+      "image": "https://a2mlab.vercel.app/apurbo-das.jpg",
+      "url": "https://scholar.google.com/citations?user=M2aeWIMAAAAJ&hl=en",
+      "sameAs": [
+        "https://orcid.org/0009-0001-8043-4997",
+        "https://www.linkedin.com/in/apurbodas/",
+        "https://www.researchgate.net/profile/Apurbo-Das",
+        "https://github.com/apurbodasipe-ctrl"
+      ]
+    },
+    {
+      "@type": "Person",
+      "name": "Mahedi Hassan",
+      "jobTitle": "Researcher",
+      "image": "https://a2mlab.vercel.app/mahedi-hassan.png",
+      "url": "https://a2mlab.vercel.app/#mahedi-hassan",
+      "sameAs": [
+        "https://scholar.google.com/citations?user=X3YmwxsAAAAJ&hl=en",
+        "https://www.researchgate.net/profile/Mahedi-Hassan-17",
+        "https://www.linkedin.com/in/mahedi-hassan-a9a32b328/"
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -283,6 +329,48 @@
             </div>
           </div>
         </article>
+
+        <article class="researcher-card" id="mahedi-hassan" aria-labelledby="mahedi-name">
+          <div class="researcher-photo-wrap">
+            <img class="researcher-photo" src="mahedi-hassan.png" width="1223" height="1280"
+                 loading="lazy" decoding="async" alt="Mahedi Hassan, Researcher at A²M Lab">
+          </div>
+          <div class="researcher-details">
+            <p class="role-label">RESEARCHER</p>
+            <h3 id="mahedi-name">Mahedi Hassan</h3>
+            <p class="researcher-affiliation">Industrial &amp; Production Engineering<br>DUET, Gazipur, Bangladesh</p>
+            <div class="researcher-block">
+              <h4>Research Profile</h4>
+              <p class="member-bio">Mahedi Hassan is an Industrial and Production Engineering graduate from Dhaka University of Engineering &amp; Technology (DUET), Bangladesh. His research focuses on sustainable additive manufacturing, polymer composites, and machine-learning-assisted optimization of 3D printing processes. He is particularly interested in developing sustainable materials and applying data-driven approaches to improve manufacturing performance and product quality.</p>
+            </div>
+            <div class="researcher-block">
+              <h4>Research Interests</h4>
+              <ul class="research-interest-list">
+                <li>Additive Manufacturing and 3D Printing</li>
+                <li>Sustainable Polymer Composites</li>
+                <li>Recycled Polymer Materials</li>
+                <li>Machine Learning</li>
+                <li>Multi-Objective Process Optimization</li>
+                <li>Materials Characterization and Mechanical Properties</li>
+                <li>Advanced and Sustainable Manufacturing</li>
+              </ul>
+            </div>
+            <div class="researcher-block">
+              <h4>Academic &amp; Professional Profiles</h4>
+              <div class="researcher-links">
+                <a href="https://scholar.google.com/citations?user=X3YmwxsAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+                <a href="https://www.researchgate.net/profile/Mahedi-Hassan-17" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+                <a href="https://www.linkedin.com/in/mahedi-hassan-a9a32b328/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              </div>
+            </div>
+            <div class="researcher-contact">
+              <h4>Contact</h4>
+              <a href="mailto:mahedihassan217003@gmail.com">mahedihassan217003@gmail.com</a>
+              <a href="tel:+8801998102509">+880 1998 102509</a>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
